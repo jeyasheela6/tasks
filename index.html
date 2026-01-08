@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .quiz-box {
+        background: #fff;
+        width: 400px;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    h2 {
+        text-align: center;
+    }
+    .question {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+    .options label {
+        display: block;
+        padding: 10px;
+        margin: 8px 0;
+        background: #f1f1f1;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .options input {
+        margin-right: 10px;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #4facfe;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    button:hover {
+        background: #00c6ff;
+    }
+    .result {
+        text-align: center;
+        font-size: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>Online MCQ Test</h2>
+    <div id="quiz">
+        <div class="question" id="question"></div>
+        <div class="options" id="options"></div>
+        <button onclick="nextQuestion()">Next</button>
+    </div>
+    <div class="result" id="result" style="display:none;"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "JavaScript is used for?",
+        options: ["Styling", "Structure", "Logic", "Database"],
+        answer: 2
+    },
+    {
+        q: "Which keyword is used to declare variable?",
+        options: ["var", "int", "string", "float"],
+        answer: 0
+    },
+    {
+        q: "Which symbol is used for comments?",
+        options: ["//", "##", "<!-- -->", "**"],
+        answer: 0
+    },
+    {
+        q: "JavaScript runs in?",
+        options: ["Server", "Browser", "Database", "Compiler"],
+        answer: 1
+    }
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText =
+        (index + 1) + ". " + questions[index].q;
+
+    let optionHTML = "";
+    questions[index].options.forEach((opt, i) => {
+        optionHTML += `
+            <label>
+                <input type="radio" name="option" value="${i}">
+                ${opt}
+            </label>
+        `;
+    });
+    document.getElementById("options").innerHTML = optionHTML;
+}
+
+function nextQuestion() {
+    let selected = document.querySelector('input[name="option"]:checked');
+    if (!selected) {
+        alert("Please select answer");
+        return;
+    }
+
+    if (parseInt(selected.value) === questions[index].answer) {
+        score++;
+    }
+
+    index++;
+
+    if (index < questions.length) {
+        loadQuestion();
+    } else {
+        document.getElementById("quiz").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        document.getElementById("result").innerHTML =
+            `Test Completed <br>Your Score: ${score} / ${questions.length}`;
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
